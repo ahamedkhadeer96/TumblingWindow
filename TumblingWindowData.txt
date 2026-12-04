@@ -1,0 +1,31 @@
+
+Tumbling run from 12/01 to 12/04 for missing backdated data processing 
+
+create table customer_sales (
+product_id int,
+product_type nvarchar(128),
+sales_price int,
+salestime datetime
+);
+
+insert into customer_Sales values(1,'mobile',10000,'2026‑12‑01 00:00:00.000')
+insert into customer_Sales values(2,'freeze',40000,'2026‑12‑01 00:00:00.000')
+
+insert into customer_Sales values(3,'mobile',40000,'2026‑12‑02 00:00:00.000')
+insert into customer_Sales values(4,'tv',40000,'2026‑12‑02 00:00:00.000')
+
+insert into customer_Sales values(5,'cooler',40000,'2026‑12‑03 00:00:00.000')
+insert into customer_Sales values(6,'mobile',40000,'2026‑12‑04 00:00:00.000')
+
+create procedure cust_sale
+@startdate varchar(128),
+@enddate varchar(128)
+as begin
+select * from customer_Sales
+where salestime between @startdate and @enddate end
+
+
+
+pipeline parameter
+@trigger().outputs.windowstarttime
+@trigger().outputs.windowEndtime
