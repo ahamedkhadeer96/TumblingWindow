@@ -1,0 +1,16 @@
+{
+	"name": "datafactoryka",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "southindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "892010b7-1a9d-4057-8b76-9372d7e3791c",
+		"tenantId": "aacf7471-d69c-4e36-bd25-fb8d8d970c3b"
+	}
+}
